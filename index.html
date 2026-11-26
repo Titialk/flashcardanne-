@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AstroFísica Fofa · Flashcards Ilustrados</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+
+  <!-- Planetas fofinhos flutuando no fundo -->
+  <div class="floating-planets" aria-hidden="true">
+    <span class="planet p-saturn">🪐</span>
+    <span class="planet p-moon">🌙</span>
+    <span class="planet p-comet">☄️</span>
+    <span class="planet p-sparkle">✨</span>
+    <span class="planet p-rocket">🚀</span>
+  </div>
+
+  <header>
+    <span class="badge">🪐 Galáxia Fofa de Física ✨</span>
+    <h1>Flashcards de Física</h1>
+    <p>Passe o cursor sobre cada cartão para virar e ver a fórmula, a ilustração e a explicação atrás.</p>
+  </header>
+
+  <main class="grid" id="cards-grid"></main>
+
+  <script>
+    const flashcards = [
+      {
+        icon: "🪐",
+        topic: "Mecânica Clássica",
+        front: "2ª Lei de Newton",
+        formula: "F = m · a",
+        illustration: `
+          <svg viewBox="0 0 220 76" aria-label="Ilustração de um foguete empurrado por força F adquirindo aceleração a">
+            <rect x="6" y="6" width="208" height="64" rx="12" fill="rgba(255,255,255,0.05)" />
+            <circle cx="52" cy="40" r="18" fill="#ff9ecd" />
+            <text x="52" y="45" text-anchor="middle" fill="#1e1a3d" font-size="13" font-weight="bold">m</text>
+            <line x1="78" y1="40" x2="152" y2="40" stroke="#99f6e4" stroke-width="4" stroke-linecap="round" />
+            <polygon points="152,32 168,40 152,48" fill="#99f6e4" />
+            <text x="122" y="27" text-anchor="middle" fill="#99f6e4" font-size="12" font-weight="bold">Força (F) e Aceleração (a)</text>
+          </svg>
+        `,
+        back: "A força resultante sobre um corpo é igual ao produto da sua massa pela aceleração adquirida, na mesma direção e sentido.",
+        hint: "Passe a mão/cursor para virar ✦"
+      },
+      {
+        icon: "☄️",
+        topic: "Energia e Trabalho",
+        front: "Energia Cinética",
+        formula: "Ec = (m · v²) / 2",
+        illustration: `
+          <svg viewBox="0 0 220 76" aria-label="Ilustração de um cometa em movimento com rastros de velocidade">
+            <rect x="6" y="6" width="208" height="64" rx="12" fill="rgba(255,255,255,0.05)" />
+            <line x1="24" y1="30" x2="88" y2="30" stroke="#c4b5fd" stroke-width="3" stroke-linecap="round" />
+            <line x1="36" y1="40" x2="96" y2="40" stroke="#ff9ecd" stroke-width="3" stroke-linecap="round" />
+            <line x1="24" y1="50" x2="88" y2="50" stroke="#c4b5fd" stroke-width="3" stroke-linecap="round" />
+            <circle cx="122" cy="40" r="16" fill="#fde047" />
+            <text x="172" y="44" text-anchor="middle" fill="#99f6e4" font-size="12" font-weight="bold">v (rapidez)</text>
+          </svg>
+        `,
+        back: "Energia associada ao movimento de um corpo. Dobrar a velocidade quadruplica a energia cinética.",
+        hint: "Passe a mão/cursor para virar ✦"
+      },
+      {
+        icon: "🌙",
+        topic: "Ondulatória",
+        front: "Equação das Ondas",
+        formula: "v = λ · f",
+        illustration: `
+          <svg viewBox="0 0 220 76" aria-label="Ilustração de uma onda senoidal indicando o comprimento de onda lambda">
+            <rect x="6" y="6" width="208" height="64" rx="12" fill="rgba(255,255,255,0.05)" />
+            <path d="M 20 44 Q 45 14, 70 44 T 120 44 T 170 44 T 200 44" fill="none" stroke="#99f6e4" stroke-width="3.5" />
+            <line x1="45" y1="22" x2="145" y2="22" stroke="#ff9ecd" stroke-width="2" stroke-dasharray="4 3" />
+            <text x="95" y="17" text-anchor="middle" fill="#ff9ecd" font-size="12" font-weight="bold">λ (comprimento)</text>
+          </svg>
+        `,
+        back: "A velocidade de propagação de uma onda é o produto do comprimento de onda (λ) pela frequência (f).",
+        hint: "Passe a mão/cursor para virar ✦"
+      },
+      {
+        icon: "⚡",
+        topic: "Eletromagnetismo",
+        front: "Lei de Ohm",
+        formula: "U = R · i",
+        illustration: `
+          <svg viewBox="0 0 220 76" aria-label="Ilustração de um resistor elétrico com corrente i passando por ele">
+            <rect x="6" y="6" width="208" height="64" rx="12" fill="rgba(255,255,255,0.05)" />
+            <line x1="22" y1="42" x2="64" y2="42" stroke="#c4b5fd" stroke-width="3" />
+            <polyline points="64,42 74,28 88,54 102,28 116,54 130,28 140,42" fill="none" stroke="#ff9ecd" stroke-width="3.5" stroke-linejoin="round" />
+            <line x1="140" y1="42" x2="196" y2="42" stroke="#c4b5fd" stroke-width="3" />
+            <text x="102" y="20" text-anchor="middle" fill="#99f6e4" font-size="12" font-weight="bold">Resistência (R)</text>
+          </svg>
+        `,
+        back: "Em condutores ôhmicos a temperatura constante, a diferença de potencial (U) é proporcional à corrente elétrica (i).",
+        hint: "Passe a mão/cursor para virar ✦"
+      },
+      {
+        icon: "🌞",
+        topic: "Termodinâmica",
+        front: "1ª Lei da Termodinâmica",
+        formula: "ΔU = Q - τ",
+        illustration: `
+          <svg viewBox="0 0 220 76" aria-label="Ilustração de calor Q entrando em um recipiente e trabalho saindo">
+            <rect x="6" y="6" width="208" height="64" rx="12" fill="rgba(255,255,255,0.05)" />
+            <rect x="78" y="22" width="64" height="36" rx="8" fill="rgba(196,181,253,0.22)" stroke="#c4b5fd" stroke-width="2" />
+            <text x="110" y="44" text-anchor="middle" fill="#fff7ff" font-size="12" font-weight="bold">ΔU</text>
+            <text x="42" y="44" text-anchor="middle" fill="#ff9ecd" font-size="12" font-weight="bold">+ Calor Q</text>
+            <text x="178" y="44" text-anchor="middle" fill="#99f6e4" font-size="12" font-weight="bold">→ τ</text>
+          </svg>
+        `,
+        back: "A variação da energia interna é igual ao calor trocado com o meio menos o trabalho realizado pelo sistema.",
+        hint: "Passe a mão/cursor para virar ✦"
+      },
+      {
+        icon: "🚀",
+        topic: "Física Moderna",
+        front: "Equação de Einstein",
+        formula: "E = m · c²",
+        illustration: `
+          <svg viewBox="0 0 220 76" aria-label="Ilustração da conversão entre massa e energia luminosa">
+            <rect x="6" y="6" width="208" height="64" rx="12" fill="rgba(255,255,255,0.05)" />
+            <circle cx="58" cy="40" r="15" fill="#c4b5fd" />
+            <text x="58" y="44" text-anchor="middle" fill="#1e1a3d" font-size="12" font-weight="bold">m</text>
+            <text x="110" y="45" text-anchor="middle" fill="#ff9ecd" font-size="16" font-weight="bold">⇄</text>
+            <circle cx="162" cy="40" r="17" fill="#fde047" />
+            <text x="162" y="44" text-anchor="middle" fill="#1e1a3d" font-size="12" font-weight="bold">E</text>
+          </svg>
+        `,
+        back: "Relaciona massa e energia, onde c é a velocidade da luz no vácuo (~3 × 10⁸ m/s).",
+        hint: "Passe a mão/cursor para virar ✦"
+      }
+    ];
+
+    const grid = document.getElementById("cards-grid");
+
+    flashcards.forEach((item) => {
+      const card = document.createElement("article");
+      card.className = "flashcard";
+      card.tabIndex = 0;
+
+      card.innerHTML = `
+        <div class="flashcard-inner">
+          <div class="card-face card-front">
+            <div class="card-top">
+              <span class="topic">${item.topic}</span>
+              <span class="cosmic-icon" aria-hidden="true">${item.icon}</span>
+            </div>
+            <div class="front-center">
+              <h2 class="concept">${item.front}</h2>
+              <div class="illustration">${item.illustration}</div>
+            </div>
+            <span class="hint">${item.hint}</span>
+          </div>
+          <div class="card-face card-back">
+            <div>
+              <div class="card-top">
+                <span class="topic">${item.topic}</span>
+                <span class="cosmic-icon" aria-hidden="true">✨</span>
+              </div>
+              <h2 class="concept">${item.front}</h2>
+              <div class="formula">${item.formula}</div>
+              <p class="explanation">${item.back}</p>
+            </div>
+            <span class="hint">Frente: ${item.front}</span>
+          </div>
+        </div>
+      `;
+
+      card.addEventListener("click", () => {
+        card.classList.toggle("flipped");
+      });
+
+      grid.appendChild(card);
+    });
+  </script>
+</body>
+</html>
